@@ -1,0 +1,50 @@
+# Local Squad tooling (preserved locally, not part of the customer sample)
+/.squad/
+/.squad-workstream
+/.github/agents/squad.agent.md
+/.github/skills/agent-collaboration/
+/.github/skills/coordinator-init-mode/
+/.github/skills/coordinator-response-mode/
+/.github/skills/coordinator-source-of-truth/
+/.github/skills/cross-squad/
+/.github/skills/cross-squad-communication/
+/.github/skills/error-recovery/
+/.github/skills/git-workflow/
+/.github/skills/iterative-retrieval/
+/.github/skills/reflect/
+/.github/skills/reviewer-protocol/
+/.github/skills/secret-handling/
+/.github/skills/session-recovery/
+/.github/skills/squad/
+/.github/skills/squad-conventions/
+/.github/skills/squad-help/
+/.github/skills/squad-version-check/
+/.github/skills/test-discipline/
+/.github/skills/tiered-memory/
+/.github/workflows/squad-heartbeat.yml
+/.github/workflows/squad-issue-assign.yml
+/.github/workflows/squad-triage.yml
+/.github/workflows/sync-squad-labels.yml
+# This local file currently contains only Squad merge rules.
+/.gitattributes
+
+# Machine-specific editor and agent configuration
+/.copilot/
+/.mcp.json
+/.vscode/
+
+# .NET build output
+**/bin/
+**/obj/
+
+# Local build and deployment packages
+/.artifacts/
+/artifacts/
+/deployment-*/
+
+# Local secrets; placeholder templates remain shareable
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
