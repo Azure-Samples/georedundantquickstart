@@ -1,0 +1,57 @@
+@page
+@model GeoQuickstart.Pages.IndexModel
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A stateless .NET quickstart automatically reporting the responding app's Azure App Service hosting region." />
+    <title>Hello World | Geo Quickstart</title>
+    <link rel="stylesheet" href="@Url.Content("~/css/site.css")" />
+</head>
+<body>
+    <main>
+        <header class="masthead">
+            <span class="brand-mark" aria-hidden="true">G</span>
+            <span>GEO QUICKSTART</span>
+            <span class="framework">.NET 10</span>
+        </header>
+
+        <section class="welcome" aria-labelledby="hello-heading">
+            <p class="eyebrow">One simple app. Multiple possible regions.</p>
+            <h1 id="hello-heading">Hello World<span class="accent">.</span></h1>
+            <p class="intro">Good morning @Model.Region</p>
+            <p class="intro">A small, stateless starting point for your geo-redundant application.</p>
+
+            <section class="region-card" aria-labelledby="region-heading">
+                <div class="region-label">
+                    <span class="region-icon" aria-hidden="true">◎</span>
+                    <h2 id="region-heading">Hosting region</h2>
+                </div>
+                <p id="serving-region" class="region-value">@Model.Region</p>
+                @if (Model.IsRegionAvailable)
+                {
+                    <p class="region-note">Hosting region reported automatically by Azure App Service through platform-provided <code>REGION_NAME</code> metadata, not a manually configured deployment label.</p>
+                }
+                else
+                {
+                    <p class="region-note">Azure App Service hosting-region metadata is unavailable. No location is assumed, including when running locally.</p>
+                }
+            </section>
+
+            <div class="details">
+                <section aria-labelledby="response-heading">
+                    <h2 id="response-heading">A fresh response</h2>
+                    <p>This page asks browsers and proxies not to cache it. Refresh to request the serving app again.</p>
+                </section>
+                <section aria-labelledby="deployment-heading">
+                    <h2 id="deployment-heading">Ready for your deployment</h2>
+                    <p>Deploy regional instances behind your routing service. This sample does not implement failover.</p>
+                </section>
+            </div>
+        </section>
+
+        <footer>Server-rendered · Stateless · No location tracking</footer>
+    </main>
+</body>
+</html>
