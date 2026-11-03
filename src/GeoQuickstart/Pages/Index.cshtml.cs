@@ -17,5 +17,8 @@ public class IndexModel : PageModel
         {
             Region = hostingRegion!.Trim();
         }
+
+        // Intentional request-handler exception for the failure demonstration.
+        throw new InvalidOperationException("Intentional homepage exception for failure demonstration.");
     }
 }

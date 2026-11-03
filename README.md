@@ -4,6 +4,13 @@ A minimal, stateless ASP.NET Core **.NET 10 Razor Pages** sample. The homepage p
 automatically reports the Azure App Service hosting region of the responding instance, not the visitor's
 location. No database, JavaScript build, CDN, or third-party packages are required.
 
+> **Intentional exception demonstration:** the homepage handler currently throws
+> `InvalidOperationException`, preventing page rendering. In Production, GET and HEAD
+> return HTTP 500 with empty bodies; startup and static assets remain functional.
+> Normal homepage-success tests are expected to fail. Remove the intentional `throw`
+> and its comment in `src\GeoQuickstart\Pages\Index.cshtml.cs` to restore normal behavior,
+> then rebuild. This local change does not deploy anything.
+
 ## Run locally
 
 Prerequisite: the .NET 10 SDK.
